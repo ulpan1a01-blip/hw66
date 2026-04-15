@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Age Calculator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,700;0,800;1,800&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-200 flex items-center justify-center min-h-screen p-4">
+
+    <div class="bg-white p-6 md:p-12 custom-shape shadow-xl w-full max-w-[600px]">
+        <div class="flex gap-4 md:gap-8 mb-8">
+            <div class="flex flex-col w-20 md:w-32">
+                <label class="text-xs font-bold text-gray-500 tracking-[0.2em] mb-2">DAY</label>
+                <input type="number" id="day" placeholder="DD" class="border border-gray-300 rounded-md p-3 text-xl font-bold focus:outline-none focus:border-purple-600">
+            </div>
+            <div class="flex flex-col w-20 md:w-32">
+                <label class="text-xs font-bold text-gray-500 tracking-[0.2em] mb-2">MONTH</label>
+                <input type="number" id="month" placeholder="MM" class="border border-gray-300 rounded-md p-3 text-xl font-bold focus:outline-none focus:border-purple-600">
+            </div>
+            <div class="flex flex-col w-20 md:w-32">
+                <label class="text-xs font-bold text-gray-500 tracking-[0.2em] mb-2">YEAR</label>
+                <input type="number" id="year" placeholder="YYYY" class="border border-gray-300 rounded-md p-3 text-xl font-bold focus:outline-none focus:border-purple-600">
+            </div>
+        </div>
+
+        <div class="relative flex items-center mb-8">
+            <hr class="w-full border-gray-200">
+            <button id="calc-btn" class="absolute right-0 md:right-auto md:left-1/2 md:-translate-x-1/2 lg:right-0 lg:left-auto lg:translate-x-0 bg-[#854dff] p-4 rounded-full hover:bg-black transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+        </div>
+
+        <div class="flex flex-col text-5xl md:text-7xl font-extrabold italic leading-tight">
+            <div><span id="res-y" class="text-[#854dff]">--</span> years</div>
+            <div><span id="res-m" class="text-[#854dff]">--</span> months</div>
+            <div><span id="res-d" class="text-[#854dff]">--</span> days</div>
+        </div>
+    </div>
+
+    <script>
+        var btn = document.getElementById("calc-btn");
+        
+        btn.onclick = function() {
+            var d1 = document.getElementById("day").value;
+            var m1 = document.getElementById("month").value;
+            var y1 = document.getElementById("year").value;
+
+            var rY = document.getElementById("res-y");
+            var rM = document.getElementById("res-m");
+            var rD = document.getElementById("res-d");
+
+            if (d1 == "" || m1 == "" || y1 == "") {
+                alert("Fill all fields");
+                return;
+            }
+
+            var date = new Date();
+            var d2 = date.getDate();
+            var m2 = date.getMonth() + 1;
+            var y2 = date.getFullYear();
+
+            var diffY = y2 - y1;
+            var diffM = m2 - m1;
+            var diffD = d2 - d1;
+
+            if (diffD < 0) {
+                diffM = diffM - 1;
+                diffD = diffD + 30;
+            }
+
+            if (diffM < 0) {
+                diffY = diffY - 1;
+                diffM = diffM + 12;
+            }
+
+            rY.innerHTML = diffY;
+            rM.innerHTML = diffM;
+            rD.innerHTML = diffD;
+        }
+    </script>
+</body>
+</html>
